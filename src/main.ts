@@ -1,5 +1,6 @@
 import '@fontsource/baloo-2/latin-700.css'; import '@fontsource/baloo-2/latin-800.css'; import '@fontsource/atkinson-hyperlegible/latin-400.css'; import '@fontsource/atkinson-hyperlegible/latin-700.css'; import '@fontsource/schoolbell/latin-400.css';
 import './style.css';
+import { siapkanPasang } from './pasang';
 import * as THREE from 'three';
 import { Game, TOOLS, TOOL_NAME, Tool, TUNE, Input } from './sim/game';
 import { EYE, LAYOUT as L, Mode, SHELF } from './sim/kelas7b';
@@ -69,6 +70,7 @@ $('ui').addEventListener('click', e => {
 });
 $('alat').addEventListener('pointerdown', e => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tool]'); if (b && ctl.active) { e.preventDefault(); game.setTool(b.dataset.tool as Tool); } }); $('tumpuk').addEventListener('click', () => ctl.active && game.putDown());
 ctl.onKey = k => { if (screen === 'jeda' && (k === 'p')) { $('b-lanjut').click(); return; } if (screen !== 'main') return; if (k >= '1' && k <= '4') game.setTool(TOOLS[+k - 1]); else if (k === 'q') game.putDown(); else if (k === 'escape' || k === 'p') pause(); };
+siapkanPasang();
 ctl.onWheel = d => game.cycleTool(d);
 
 // ---------- foto sebelum dan sesudah

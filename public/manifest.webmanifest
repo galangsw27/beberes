@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Beberes",
+  "short_name": "Beberes",
+  "description": "Game bersih-bersih 3D. Bereskan Kelas 7B sebelum bel masuk.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#17463A",
+  "theme_color": "#17463A",
+  "categories": ["games"],
+  "icons": [
+    { "src": "/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/ikon-aman-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

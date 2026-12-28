@@ -10,8 +10,9 @@ const slider = (id: string, label: string, min: number, max: number) => `<div cl
 export const HTML = `
 <section id="judul" class="layar"><div class="panel">
   <div><div class="logo"><h1>BEBERES</h1>${ICON.sikat}</div><p class="kapur">Tiga menit lagi.<br>Tempatnya masih<br>kapal pecah.</p></div>
-  <div class="aksi"><button class="b utama" data-go="peta">Mulai beberes</button><button class="b garis" data-go="atur">Pengaturan</button><div class="skor" id="skor"></div></div>
+  <div class="aksi"><button class="b utama" data-go="peta">Mulai beberes</button><div class="dua"><button class="b garis" data-go="atur">Pengaturan</button><button class="b garis" id="b-pasang" hidden>Pasang</button></div><div class="skor" id="skor"></div></div>
 </div></section>
+<div id="pasang" role="dialog" aria-modal="true" aria-labelledby="pasang-j" hidden><div class="kartu"><h2 id="pasang-j">Pasang Beberes di layar utama</h2><ol id="langkah"></ol><button class="b utama" id="b-paham">Mengerti</button></div></div>
 <section id="peta" class="layar menu"><header><h1>Mau beberes di mana?</h1><button class="link" data-go="judul">Kembali ke judul</button></header>
   <div class="peta"><article class="kartu utamap"><img id="foto-kelas" alt="Kelas 7B berantakan"><div class="isi"><div class="baris"><h2>Kelas 7B</h2><span id="bintang-kelas"></span></div><p>Debu, kertas, coretan, dan kursi miring. Bereskan sebelum bel masuk.</p><button class="b utama" data-go="mode">Main di sini</button></div></article>
   ${NANTI.map(([n, t, src]) => `<article class="nanti" aria-disabled="true"><img src="${src}" alt=""><span class="tanda">${ICON.kunci}Segera hadir</span><div class="cap"><h2>${n}</h2><p>${t}</p></div></article>`).join('')}</div></section>

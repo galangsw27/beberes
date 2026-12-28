@@ -29,6 +29,10 @@ npx wrangler deploy
 
 `server/pantau.ts` (sama persis dengan yang di TUMBAS!) menempelkan `/api/pantau.js` di ujung halaman. Skrip itu melapor sekitar semenit sekali selama game terbuka ke database D1 `game-pantau` (`server/pantau.sql`). Yang disimpan: nomor acak per HP, waktu main, negara dan kota taksiran, situs asal, jenis perangkat, dan progres. Nama dan alamat IP tidak. Buka alamat dengan `#debug` supaya tidak tercatat. Skrip membaca `#pct`, `#persen`, dan tombol `data-go`, jadi sesuaikan kalau nama-nama itu berubah.
 
+## Logo dan pasang di layar utama
+
+Logo digambar oleh `tools/logo.py`, lalu `node tools/ikon.mjs` membuat PNG-nya di `public/`. Tombol "Pasang" ada di `src/pasang.ts`. `public/sw.js` menyimpan game supaya bisa dibuka tanpa internet; versi terbaru selalu didahulukan.
+
 ## Kontrol
 
 | | Laptop | HP |
