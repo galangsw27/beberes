@@ -1,0 +1,48 @@
+# Beberes
+
+Game bersih-bersih 3D di browser. Kamu piket pagi di Kelas 7B dan harus membereskan kelas sebelum bel masuk.
+
+Isi versi ini (MVP): satu pemain, satu peta (Kelas 7B), Mode Kilat (3 menit, 51 kotoran) dan Mode Santai (120 barang, tersimpan otomatis). Perpustakaan, Kantor, Supermarket, dan Toko Squishy tampil dengan tulisan "Segera hadir".
+
+## Menjalankan
+
+```
+npm install
+npm run dev      # buka alamat yang muncul di terminal
+npm run build    # hasil: dist/index.html, satu berkas berisi semuanya
+npm test         # pemain otomatis menamatkan beberapa ronde (perlu build dan Chrome)
+```
+
+Kalau Chrome tidak ada di `/usr/bin/google-chrome`, isi variabel `CHROME` dengan lokasinya.
+
+## Kontrol
+
+| | Laptop | HP |
+| --- | --- | --- |
+| Jalan | WASD, Shift untuk lari | stik kiri |
+| Lihat | mouse | geser layar |
+| Pakai alat | klik atau tahan klik | tombol kuning |
+| Ganti alat | 1 sampai 4 | ketuk alat |
+| Taruh tumpukan | Q | ketuk tumpukan |
+| Jeda | Esc | tombol jeda |
+
+## Mengubah tingkat kesulitan
+
+- `TUNE` di `src/sim/game.ts`: kecepatan jalan, ukuran kantong dan tumpukan, lama combo, kecepatan sapu dan lap, waktu kipas menyala.
+- `src/sim/kelas7b.ts`: letak kotoran dan bobotnya. Jumlah bobot Mode Kilat harus 1000, kalau tidak game menolak jalan.
+
+## Susunan kode
+
+- `src/sim/`: aturan main, tanpa three.js. Tiap benda punya id tetap supaya nanti bisa dipakai untuk main bareng.
+- `src/view/`: ruangan, kotoran, tangan, dan tekstur.
+- `src/ui/`, `src/style.css`: layar dan HUD.
+- `src/main.ts`: menyambungkan semuanya. `src/input.ts`, `src/audio.ts`, `src/save.ts`: kontrol, suara, simpanan.
+- `src/layout.json`: ukuran dan letak perabot, dipakai game dan Blender.
+- `tools/build_room.py`: membangun model kelas dan cahayanya. `pip install bpy`, lalu `python tools/build_room.py 160` (sekitar 13 menit). Tambah `--nobake` untuk melewati hitungan cahaya.
+
+## Beda dari GDD
+
+- Tabrakan memakai kode sendiri, bukan Rapier, supaya unduhan kecil.
+- Sudut pandang dihitung mendatar dengan bawaan 85°.
+- Kertas langsung dihitung bersih saat masuk kantong.
+- Bu Endang berbicara lewat teks dan bunyi pengumuman, belum ada rekaman suara.
