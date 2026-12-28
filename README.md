@@ -15,6 +15,16 @@ npm test         # pemain otomatis menamatkan beberapa ronde (perlu build dan Ch
 
 Kalau Chrome tidak ada di `/usr/bin/google-chrome`, isi variabel `CHROME` dengan lokasinya.
 
+## Menerbitkan
+
+Situsnya https://beberes.galangsw.ai.id, sebuah Cloudflare Worker bernama `beberes` yang hanya berisi `dist/index.html`. Pengaturannya di `wrangler.jsonc`.
+
+```
+npm run build
+npx wrangler login    # sekali saja
+npx wrangler deploy
+```
+
 ## Kontrol
 
 | | Laptop | HP |
