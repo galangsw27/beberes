@@ -3,7 +3,10 @@
   // Terbitkan ulang: npm run build && npx wrangler deploy
   "name": "beberes",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" },
+  "main": "server/worker.ts",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/", "/index.html", "/api/*"] },
+  "d1_databases": [{ "binding": "PANTAU", "database_name": "game-pantau", "database_id": "7bf1e20a-6df4-4198-b45d-58ccca51a1bc" }],
+  "ratelimits": [{ "name": "PANTAU_LAJU", "namespace_id": "2402", "simple": { "limit": 300, "period": 60 } }],
   "workers_dev": false,
   "routes": [{ "pattern": "beberes.galangsw.ai.id", "custom_domain": true }]
 }
