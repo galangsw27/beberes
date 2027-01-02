@@ -25,7 +25,7 @@ const hasil = await p.evaluate(() => {
       const L = []; if (!g.stack.length) { g.dust.forEach(d => { if (d.state === 'kotor') { const s = dirtiest(d); if (s) L.push({ tool: 'sapu', x: s[0], y: s[1], z: 0, hold: 1, sweep: 1, reach: 2.05, minR: .6, d }); } if (d.state === 'tumpukan') L.push({ tool: 'kantong', x: d.px, y: d.py, z: .04, press: 1 }); }); g.papers.forEach(q => q.state === 'lantai' && q.wait <= 0 && L.push({ tool: 'kantong', x: q.x, y: q.y, z: q.z + .06, press: 1 })); g.chairs.forEach(c => c.state === 'miring' && L.push({ tool: 'tangan', x: c.x, y: c.y, z: c.tip ? .25 : .5, press: 1 })); g.scribbles.forEach(s => { if (s.done) return; let bx = 0, bz = 0, k = -1; for (const c of s.cells) if (g.board[c] > 60) { const x = (c % 360 + .5) / 100, z = ((c / 360 | 0) + .5) / 100; const q = -Math.hypot(x + 2.7 - (g.aimx ?? x + 2.7), z + .995 - (g.aimz ?? 9)); if (k === -1 || q > k) { k = q; bx = x; bz = z; } } if (k !== -1) L.push({ tool: 'lap', x: 2.7 + bx, y: 6.955, z: .995 + bz, hold: 1, rub: 1, reach: 1.9, minR: .45 }); }); }
       loose.forEach(b => b.wait <= 0 && L.push({ tool: 'tangan', x: b.x, y: b.y, z: b.z + .02, press: 1 })); let b = null, m = 1e9; for (const q of L) { const c = D(q.x, q.y) + (q.tool === g.tool ? 0 : opt.sw) - (keep && Math.hypot(keep.x - q.x, keep.y - q.y) < .3 ? 1.5 : 0); if (c < m) { m = c; b = q; } } return b;
     }
-    let cur = null, think = 0, target = -1, F = null, wait = 0;
+    let cur = null, think = 0, target = -1, F = null, wait = 0, lepas = 0, sisi = 1;
     while (!g.over && steps < 60 * (mode === 'kilat' ? 181 : 600)) {
       steps++; think -= dt; wait -= dt; const inp = { mx: 0, my: 0, run: false, hold: false, press: false, touch: !!opt.touch };
       if (think <= 0 && wait <= 0) { keep = cur; cur = choose(); think = .12; if (cur) { if (g.tool !== cur.tool) g.setTool(cur.tool); const here = Math.hypot(D(cur.x, cur.y), cur.z - 1.5) < (cur.reach || 2.1) && D(cur.x, cur.y) >= (cur.minR || 0) && clear(g.px, g.py, cur.x, cur.y, cur.z); if (here) target = -1; else { target = spotFor(cur.x, cur.y, cur.z, cur.reach || 2.0, cur.minR || 0); if (target < 0) { note.buntu = (note.buntu || 0) + 1; if (!note.apa) note.apa = JSON.stringify([cur.tool, cur.x, cur.y, cur.z]); } F = target >= 0 ? field(target) : null; } } }
@@ -35,8 +35,12 @@ const hasil = await p.evaluate(() => {
         if (cur.rub) { g.aimx = cur.x; g.aimz = cur.z; }
         if (target < 0 && aimed) { if (cur.hold) inp.hold = true; if (cur.press && wait <= 0) { inp.press = true; wait = .06 + opt.lag; think = wait; } }
       }
+      // Pemain otomatis kadang maju-mundur di tempat saat memilih titik berdiri: kalau 1,5 detik tidak ke mana-mana, geser ke samping sebentar.
+      if (steps % 90 === 0) { if (target >= 0 && note.px !== undefined && Math.hypot(g.px - note.px, g.py - note.py) < .15) lepas = 30; note.px = g.px; note.py = g.py; }
+      if (lepas > 0) { lepas--; sisi = lepas ? sisi : -sisi; inp.mx = sisi; inp.my = -.5; inp.hold = inp.press = false; }
       g.step(dt, inp); for (const e of g.events.splice(0)) if (e.t === 'end' || e.t === 'fanblow' || e.t === 'sticker') note[e.t] = +(g.time).toFixed(1);
     }
+    delete note.px; delete note.py;
     if (!g.complete) note.akhir = JSON.stringify({ cur: cur && [cur.tool, +cur.x.toFixed(2), +cur.y.toFixed(2), cur.z], me: [+g.px.toFixed(2), +g.py.toFixed(2)], t: g.target && [g.target.type, g.target.label, +g.target.x.toFixed(2), +g.target.y.toFixed(2)], stack: g.stack.length, kursi: !!g.chair, target });
     return { mode, ...opt, persen: g.percent, beres: `${g.doneCount}/${g.total}`, detik: +g.time.toFixed(1), koin: Math.round(g.coins), combo: g.bestCombo, bintang: g.stars, sisa: g.over && g.complete ? '' : JSON.stringify({ d: g.dust.filter(d => d.state !== 'beres').length, p: g.papers.filter(d => d.state !== 'beres').length, b: g.books.filter(d => d.state !== 'rak').length, c: g.chairs.filter(d => d.state !== 'rapi').length, s: g.scribbles.filter(d => !d.done).length }), note };
   }

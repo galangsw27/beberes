@@ -15,7 +15,7 @@ export function siapkanPasang() {
     if (t) { window.tawaran = null; try { await t.prompt(); if ((await t.userChoice).outcome === 'accepted') selesai = true; } catch { /* sudah pernah ditawarkan */ } segar(); return; }
     // Browser di dalam aplikasi lain (Instagram, Threads, dan sejenisnya) tidak bisa memasang.
     const dalam = /Instagram|Barcelona|FBAN|FBAV|Line\/|TikTok|musical_ly|; wv\)/.test(ua);
-    $('langkah').innerHTML = (dalam ? [`Buka <b>beberes.galangsw.ai.id</b> di ${ios ? 'Safari' : 'Chrome'}.`] : []).concat(ios
+    $('langkah').innerHTML = (dalam ? [`Buka <b>${location.host}</b> di ${ios ? 'Safari' : 'Chrome'}.`] : []).concat(ios
       ? ['Ketuk tombol <b>Bagikan</b> di Safari (kotak dengan panah ke atas).', 'Pilih <b>Tambah ke Layar Utama</b>.', 'Ketuk <b>Tambah</b>.']
       : ['Buka menu browser (titik tiga).', 'Pilih <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b>.']).map(l => `<li>${l}</li>`).join('');
     $('pasang').hidden = false; $('b-paham').focus();

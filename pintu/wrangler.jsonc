@@ -1,0 +1,7 @@
+{
+  // Hanya perlu diterbitkan ulang kalau _worker.js berubah: cd pintu && npx wrangler pages deploy
+  "name": "beberes",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": ".",
+  "services": [{ "binding": "GAME", "service": "beberes" }]
+}
