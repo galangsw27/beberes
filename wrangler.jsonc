@@ -1,5 +1,6 @@
 {
-  // Situs: https://beberes.galangsw.ai.id
+  // Situs: https://beberes.indo.dev (lewat pintu/). Alamat di bawah mengantar pemain lama ke ALAMAT_BARU dan menerima laporan pemain.
+  "vars": { "ALAMAT_BARU": "beberes.indo.dev" },
   // Terbitkan ulang: npm run build && npx wrangler deploy
   "name": "beberes",
   "compatibility_date": "2026-12-01",

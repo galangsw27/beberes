@@ -17,7 +17,7 @@ Kalau Chrome tidak ada di `/usr/bin/google-chrome`, isi variabel `CHROME` dengan
 
 ## Menerbitkan
 
-Situsnya https://beberes.galangsw.ai.id, sebuah Cloudflare Worker bernama `beberes` yang berisi `dist/index.html` dan pencatat pemain di `server/`. Pengaturannya di `wrangler.jsonc`.
+Situsnya https://beberes.indo.dev, sebuah Cloudflare Worker bernama `beberes` yang berisi `dist/index.html` dan pencatat pemain di `server/`. Pengaturannya di `wrangler.jsonc`.
 
 ```
 npm run build
@@ -29,9 +29,9 @@ npx wrangler deploy
 
 `server/pantau.ts` (sama persis dengan yang di TUMBAS!) menempelkan `/api/pantau.js` di ujung halaman. Skrip itu melapor sekitar semenit sekali selama game terbuka ke database D1 `game-pantau` (`server/pantau.sql`). Yang disimpan: nomor acak per HP, waktu main, negara dan kota taksiran, situs asal, jenis perangkat, dan progres. Nama dan alamat IP tidak. Buka alamat dengan `#debug` supaya tidak tercatat. Skrip membaca `#pct`, `#persen`, dan tombol `data-go`, jadi sesuaikan kalau nama-nama itu berubah.
 
-## Pindah ke beberes.indo.dev
+## Alamat beberes.indo.dev
 
-`beberes.indo.dev` didaftarkan di indo.domains, di luar akun Cloudflare, jadi masuk lewat proyek Cloudflare Pages `beberes` (`pintu/`) yang meneruskan semuanya ke Worker. DNS-nya satu CNAME ke `beberes.pages.dev`.
+`beberes.indo.dev` didaftarkan di indo.domains, di luar akun Cloudflare, jadi masuk lewat proyek Cloudflare Pages `beberes` (`pintu/`) yang meneruskan semuanya ke Worker. DNS-nya satu CNAME ke `beberes.pages.dev`. OpenIndo meneruskan lalu lintasnya lewat server mereka di Jakarta, jadi laporan pemain dikirim langsung ke alamat Cloudflare (`server/alamat.ts`).
 
 Kalau variabel `ALAMAT_BARU` diisi, `beberes.galangsw.ai.id` mengantar pemain ke alamat itu sambil membawa bintang, koin, dan progresnya (`server/pindah.ts` mengirim, `src/pindah.ts` menerima).
 
